@@ -1,7 +1,7 @@
 {
   "1": {
     "tablo": "Bilanço",
-    "baslik": "Bilanço (milyon TL), Dönem:2026/9",
+    "baslik": "Bilanço (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "TP",
@@ -11,7 +11,7 @@
   },
   "2": {
     "tablo": "Kar Zarar",
-    "baslik": "Kar Zarar (milyon TL), Dönem:2026/9",
+    "baslik": "Kar Zarar (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "TP",
@@ -21,7 +21,7 @@
   },
   "3": {
     "tablo": "Krediler",
-    "baslik": "Krediler (milyon TL), Dönem:2026/9",
+    "baslik": "Krediler (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "Kısa TP",
@@ -37,7 +37,7 @@
   },
   "4": {
     "tablo": "Tüketici Kredileri",
-    "baslik": "Tüketici Kredileri (milyon TL), Dönem:2026/9",
+    "baslik": "Tüketici Kredileri (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "TP",
@@ -47,7 +47,7 @@
   },
   "5": {
     "tablo": "Sektörel Kredi Dağılımı",
-    "baslik": "Sektörel Kredi Dağılımı (bin TL), Dönem:2026/9",
+    "baslik": "Sektörel Kredi Dağılımı (bin TL), Dönem:2026/10",
     "birim": "bin TL",
     "sutunlar": [
       "Kısa Vadeli Nakdi Krediler",
@@ -60,7 +60,7 @@
   },
   "6": {
     "tablo": "KOBİ Kredileri",
-    "baslik": "KOBİ Kredileri  (milyon TL), Dönem:2026/9",
+    "baslik": "KOBİ Kredileri  (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "Nakdi Kredi TP",
@@ -77,7 +77,7 @@
   },
   "7": {
     "tablo": "Sendikasyon Seküritizasyon Kredileri",
-    "baslik": "Sendikasyon Seküritizasyon Kredileri (milyon TL), Dönem:2026/9",
+    "baslik": "Sendikasyon Seküritizasyon Kredileri (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "TP",
@@ -87,7 +87,7 @@
   },
   "8": {
     "tablo": "Menkul Kıymetler",
-    "baslik": "Menkul Kıymetler (milyon TL), Dönem:2026/9",
+    "baslik": "Menkul Kıymetler (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "TP",
@@ -97,7 +97,7 @@
   },
   "9": {
     "tablo": "Mevduat Türler İtibarıyla",
-    "baslik": "Mevduat Türler İtibarıyla (milyon TL), Dönem:2026/9",
+    "baslik": "Mevduat Türler İtibarıyla (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "On Bin TL'ye Kadar",
@@ -110,7 +110,7 @@
   },
   "10": {
     "tablo": "Mevduat Vade İtibarıyla",
-    "baslik": "Mevduat Vade İtibarıyla (milyon TL), Dönem:2026/9",
+    "baslik": "Mevduat Vade İtibarıyla (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "Vadesiz",
@@ -124,7 +124,7 @@
   },
   "11": {
     "tablo": "Likidite Durumu",
-    "baslik": "Likidite Durumu (milyon TL), Dönem:2026/9",
+    "baslik": "Likidite Durumu (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "Yedi Gün",
@@ -136,7 +136,7 @@
   },
   "12": {
     "tablo": "Sermaye Yeterliliği",
-    "baslik": "Sermaye Yeterliliği (milyon TL), Dönem:2026/9",
+    "baslik": "Sermaye Yeterliliği (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "Toplam"
@@ -144,7 +144,7 @@
   },
   "13": {
     "tablo": "Yabancı Para Pozisyonu",
-    "baslik": "Yabancı Para Pozisyonu (milyon TL), Dönem:2026/9",
+    "baslik": "Yabancı Para Pozisyonu (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "Toplam"
@@ -152,7 +152,7 @@
   },
   "14": {
     "tablo": "Bilanço Dışı İşlemler",
-    "baslik": "Bilanço Dışı İşlemler (milyon TL), Dönem:2026/9",
+    "baslik": "Bilanço Dışı İşlemler (milyon TL), Dönem:2026/10",
     "birim": "milyon TL",
     "sutunlar": [
       "TP",
