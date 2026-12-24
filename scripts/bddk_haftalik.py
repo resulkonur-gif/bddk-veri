@@ -30,6 +30,8 @@ import requests
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
+import sertifika   # BDDK sunucusu ara sertifikayı göndermiyor (Aralık 2026): zincir AIA'dan tamamlanır
+
 TEMEL = "https://www.bddk.org.tr/BultenHaftalik"
 TARAFLAR = ["10001", "10002", "10008", "10010", "10009", "10004", "10003", "10005", "10007", "10006"]
 GRUP_SIRA = ["Sektör", "Mevduat", "Mevduat-Kamu", "Mevduat-Yerli Özel", "Mevduat-Yabancı",
@@ -58,6 +60,7 @@ class Oturum:
     def __init__(self):
         self.s = requests.Session()
         self.s.headers["User-Agent"] = UA
+        self.s.verify = sertifika.paket()
         self.yenile()
 
     def yenile(self):

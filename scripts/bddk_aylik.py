@@ -25,6 +25,8 @@ import requests
 from openpyxl import load_workbook, Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
+import sertifika   # BDDK sunucusu ara sertifikayı göndermiyor (Aralık 2026): zincir AIA'dan tamamlanır
+
 TEMEL = "https://www.bddk.org.tr/BultenAylik/tr/Home/BasitExceleAktar"
 TABLOLAR = {
     1: "Bilanço", 2: "Kar Zarar", 3: "Krediler", 4: "Tüketici Kredileri",
@@ -41,21 +43,27 @@ UZUN_SUTUNLAR = ["donem", "tablo_no", "tablo", "grup", "sira", "kalem", "sutun",
 
 oturum = requests.Session()
 oturum.headers["User-Agent"] = "Mozilla/5.0 (bddk-veri arsiv; github.com/resulkonur-gif/bddk-veri)"
+oturum.verify = sertifika.paket()
+
+
+class BaglantiHatasi(RuntimeError):
+    """BDDK'ya hiç bağlanılamadı (SSL, zaman aşımı…): 'dönem yayımlanmamış' ile karıştırılmasın."""
 
 
 def indir(tablo_no, yil, ay, deneme=4):
     params = [("tabloNo", tablo_no), ("yil", yil), ("ay", ay), ("paraBirimi", "TL")]
     params += [(f"taraf[{i}]", g) for i, g in enumerate(GRUPLAR)]
+    baglanti = False
     for k in range(deneme):
         try:
             r = oturum.get(TEMEL, params=params, timeout=90)
             if r.status_code == 200 and r.content[:2] == b"PK":
                 return r.content
-            hata = f"HTTP {r.status_code}, {len(r.content)} bayt"
+            hata, baglanti = f"HTTP {r.status_code}, {len(r.content)} bayt", False
         except requests.RequestException as e:
-            hata = str(e)
+            hata, baglanti = str(e), True
         time.sleep(2 * (k + 1))
-    raise RuntimeError(f"tablo {tablo_no} {yil}/{ay}: {hata}")
+    raise (BaglantiHatasi if baglanti else RuntimeError)(f"tablo {tablo_no} {yil}/{ay}: {hata}")
 
 
 def ayristir(icerik):
@@ -94,6 +102,8 @@ def yayinlandi_mi(yil, ay):
     """Dönemin yayımlanıp yayımlanmadığını Bilanço başlığındaki dönemden anlar."""
     try:
         baslik, satirlar = ayristir(indir(1, yil, ay, deneme=2))
+    except BaglantiHatasi:
+        raise                                   # bağlantı yoksa iş kırmızıya düşsün; "yeni dönem yok" denmesin
     except RuntimeError:
         return False
     return f"Dönem:{yil}/{ay}" in str(baslik[2]) and len(satirlar) > 0
